@@ -420,11 +420,11 @@ export default function MarketplacePage() {
                       Discord 社区
                     </a>
                     <a 
-                      href="mailto:support@ruanmgjx.dpdns.org" 
+                      href="mailto:support@ruanftrix.cn" 
                       className="inline-flex items-center gap-1 text-primary hover:text-primary/80"
                     >
                       <Mail className="h-4 w-4" />
-                      support@ruanmgjx.dpdns.org
+                      support@ruanftrix.cn
                     </a>
                   </div>
                 </div>

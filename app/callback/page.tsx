@@ -13,6 +13,7 @@ function OAuthCallbackContent() {
     const code = searchParams.get('code')
     const error = searchParams.get('error')
     const user_profile = searchParams.get('user_profile')
+    const redirect_uri = searchParams.get('redirect_uri')
 
     if (error) {
       setStatus('error')
@@ -22,26 +23,75 @@ function OAuthCallbackContent() {
       return
     }
 
-    if (code && user_profile) {
-      // 保存用户信息到本地存储
-      try {
-        const userProfile = JSON.parse(decodeURIComponent(user_profile))
-        // 添加 OAuth 提供者类型
-        const userProfileWithProvider = {
-          ...userProfile,
-          provider: 'ruanm',
-          source: 'ruanm'
-        }
-        localStorage.setItem('oauth_user', JSON.stringify(userProfileWithProvider))
-        localStorage.setItem('oauth_logged_in', 'true')
-      } catch (e) {
-        console.error('Failed to parse user profile:', e)
-      }
+    if (code) {
+      fetch('/api/oauth/callback', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          code,
+          redirect_uri: redirect_uri || window.location.origin + '/callback',
+        }),
+      })
+        .then((res) => res.json())
+        .then((tokenData) => {
+          if (tokenData.access_token) {
+            localStorage.setItem('oauth_access_token', tokenData.access_token)
+            localStorage.setItem('oauth_logged_in', 'true')
 
-      setStatus('success')
-      setTimeout(() => {
-        router.push('/?logged_in=true')
-      }, 2000)
+            return fetch('https://www.ruanftrix.cn/oauth/userinfo', {
+              method: 'GET',
+              headers: {
+                'Authorization': `Bearer ${tokenData.access_token}`,
+              },
+            })
+              .then((res) => res.json())
+              .then((userData) => {
+                const userProfile = {
+                  ...userData,
+                  provider: 'ruanftrix',
+                  source: 'ruanftrix',
+                }
+                localStorage.setItem('oauth_user', JSON.stringify(userProfile))
+                return userProfile
+              })
+              .catch(() => {
+                let userProfile: Record<string, unknown> = {
+              provider: 'ruanftrix',
+              source: 'ruanftrix',
+            }
+                if (user_profile) {
+                  try {
+                    userProfile = {
+                      ...JSON.parse(decodeURIComponent(user_profile)),
+                      provider: 'ruanftrix',
+                      source: 'ruanftrix',
+                    }
+                  } catch (e) {
+                    console.error('Failed to parse user profile:', e)
+                  }
+                }
+                localStorage.setItem('oauth_user', JSON.stringify(userProfile))
+                return userProfile
+              })
+          } else {
+            throw new Error('No access token')
+          }
+        })
+        .then(() => {
+          setStatus('success')
+          setTimeout(() => {
+            router.push('/?logged_in=true')
+          }, 2000)
+        })
+        .catch((err) => {
+          console.error('OAuth callback error:', err)
+          setStatus('error')
+          setTimeout(() => {
+            router.push('/')
+          }, 3000)
+        })
       return
     }
 

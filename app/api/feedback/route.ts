@@ -7,9 +7,9 @@ const RESEND_API_KEY = process.env.RESEND_API_KEY
 const RESEND_API_URL = 'https://api.resend.com/emails'
 
 // 收件人邮箱
-const RECEIVING_EMAIL = process.env.RESEND_RECEIVING_EMAIL || 'support@ruanmgjx.dpdns.org'
+const RECEIVING_EMAIL = process.env.RESEND_RECEIVING_EMAIL || 'support@ruanftrix.cn'
 // 默认发件人（未登录用户）
-const DEFAULT_FROM_EMAIL = 'no-reply@ruanmgjx.dpdns.org'
+const DEFAULT_FROM_EMAIL = 'no-reply@ruanftrix.cn'
 
 export async function POST(request: NextRequest) {
   const requestId = `feedback-${Date.now()}-${Math.random().toString(36).substring(2, 9)}`

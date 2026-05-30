@@ -2,6 +2,11 @@
 
 您的一站式效率工具与网站导航平台
 
+## 访问教程
+
+1. 打开浏览器，输入 `https://theguide.dpdns.org` 或 `https://theguide.ruanmgjx.dpdns.org` 即可访问 TheGuide 工具箱。
+2. 您可以在工具箱中使用各种效率工具和网站导航功能。
+
 ## 🌟 功能特性
 
 ### 📝 文本工具

@@ -156,7 +156,7 @@ export function Navbar() {
                   <div className="space-y-3">
                     <button
                       onClick={() => {
-                        login('ruanm')
+                        login('ruanftrix')
                         setLoginDialogOpen(false)
                       }}
                       className="flex w-full items-center gap-3 rounded-lg border border-border bg-background p-4 transition-colors hover:bg-accent"
@@ -165,8 +165,8 @@ export function Navbar() {
                         <User className="h-5 w-5" />
                       </div>
                       <div className="flex-1 text-left">
-                        <p className="text-sm font-medium text-foreground">Ruanm 账号登录</p>
-                        <p className="text-xs text-muted-foreground">使用您的 Ruanm 账号快速登录</p>
+                        <p className="text-sm font-medium text-foreground">Ruanftrix 账号登录</p>
+                        <p className="text-xs text-muted-foreground">使用您的 Ruanftrix 账号快速登录</p>
                       </div>
                     </button>
                     <button

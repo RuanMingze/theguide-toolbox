@@ -16,7 +16,6 @@ interface ServiceStatusResult {
   description: string
   status: 'operational' | 'degraded' | 'down'
   responseTime?: number
-  statusCode?: number
   error?: string
 }
 
@@ -73,18 +72,24 @@ const services: ServiceConfig[] = [
   },
 ]
 
-// 检查单个服务状态 - 在服务器端执行，无 CORS 限制
+// 检查单个服务状态
 async function checkServiceStatus(service: ServiceConfig): Promise<ServiceStatusResult> {
   const startTime = Date.now()
   const controller = new AbortController()
   const timeoutId = setTimeout(() => controller.abort(), service.timeout)
   
   try {
-    const response = await fetch(service.checkUrl, {
-      method: 'HEAD',
+    // 添加时间戳参数避免 Next.js 的 fetch 去重机制
+    const uniqueUrl = `${service.checkUrl}${service.checkUrl.includes('?') ? '&' : '?'}_status_check=${Date.now()}_${Math.random().toString(36).substring(2, 9)}`
+    console.log(`[${service.id}] 开始检查 ${uniqueUrl}`)
+    
+    // 使用 GET 请求代替 HEAD，因为部分服务不支持 HEAD
+    // 添加 cache: 'no-store' 禁用 Next.js 的 fetch 缓存和去重机制
+    const response = await fetch(uniqueUrl, {
+      method: 'GET',
       signal: controller.signal,
-      redirect: 'follow',
-      cache: 'no-store',
+      redirect: 'follow', // 跟随重定向，最多 20 次
+      cache: 'no-store', // 禁用缓存，避免 Next.js 的 fetch deduplication
       headers: {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
         'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8',
@@ -95,25 +100,26 @@ async function checkServiceStatus(service: ServiceConfig): Promise<ServiceStatus
     clearTimeout(timeoutId)
     const responseTime = Date.now() - startTime
     
-    // 能收到响应就说明服务在线（包括 401/403/404）
-    // 只有 5xx 才算服务器错误
+    console.log(`[${service.id}] HTTP ${response.status} (${responseTime}ms) - URL: ${response.url}`)
+    
+    // 能成功响应都算正常（包括 401/403/404，说明服务在线）
+    // 只有 5xx 服务器错误和连接失败才算停止服务
     if (response.status < 500) {
       return {
         id: service.id,
         name: service.name,
         description: service.description,
         status: 'operational',
-        responseTime,
-        statusCode: response.status
+        responseTime
       }
     } else {
+      // 5xx 服务器错误
       return {
         id: service.id,
         name: service.name,
         description: service.description,
         status: 'down',
         responseTime,
-        statusCode: response.status,
         error: `HTTP ${response.status}`
       }
     }
@@ -122,8 +128,17 @@ async function checkServiceStatus(service: ServiceConfig): Promise<ServiceStatus
     clearTimeout(timeoutId)
     
     const errorMessage = error instanceof Error ? error.message : '连接失败'
+    const errorType = error instanceof Error ? error.constructor.name : 'Unknown'
+    const errorStack = error instanceof Error ? error.stack : undefined
     
-    // 连接失败、超时、DNS 错误等都算服务宕机
+    console.log(`[${service.id}] ❌ 请求失败 (${responseTime}ms)`)
+    console.log(`  类型：${errorType}`)
+    console.log(`  消息：${errorMessage}`)
+    if (errorStack) {
+      console.log(`  堆栈：${errorStack.split('\n').slice(0, 3).join('\n        ')}`)
+    }
+    
+    // 网络错误、超时、DNS 解析失败等都算服务宕机
     return {
       id: service.id,
       name: service.name,
@@ -157,8 +172,7 @@ export async function GET(request: NextRequest) {
       overallStatus = 'degraded'
     }
     
-    const operationalCount = results.filter(s => s.status === 'operational').length
-    console.log(`[${requestId}] 检查完成：${operationalCount}/${results.length} 正常运行`)
+    console.log(`[${requestId}] 检查完成：${results.filter(s => s.status === 'operational').length}/${results.length} 正常运行`)
     
     return NextResponse.json({
       success: true,
@@ -167,7 +181,7 @@ export async function GET(request: NextRequest) {
       services: results,
       summary: {
         total: results.length,
-        operational: operationalCount,
+        operational: results.filter(s => s.status === 'operational').length,
         degraded: degradedCount,
         down: downCount
       }

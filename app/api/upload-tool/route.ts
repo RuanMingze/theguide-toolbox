@@ -25,18 +25,18 @@ const supabase = createClient(supabaseUrl || 'https://example.com', supabaseServ
 /**
  * 从请求中提取 user_id 并验证 OAuth 提供者
  * 优先级：user_id 参数 > oauth_user 对象
- * 只允许 Ruanm 和 GitHub 账号登录的用户
+ * 只允许 Ruanftrix 和 GitHub 账号登录的用户
  */
 function extractUserId(request: NextRequest): { userId: number; provider: string } | null {
   try {
     // 1. 优先从请求参数中取 user_id（仅用于测试，需要额外的验证参数）
     const urlParamUserId = request.nextUrl.searchParams.get('user_id')
     const urlParamProvider = request.nextUrl.searchParams.get('provider')
-    if (urlParamUserId && urlParamProvider === 'ruanm') {
+    if (urlParamUserId && urlParamProvider === 'ruanftrix') {
       const parsed = parseInt(urlParamUserId, 10)
       if (!isNaN(parsed)) {
-        console.log('从 URL 参数获取 user_id (Ruanm):', parsed)
-        return { userId: parsed, provider: 'ruanm' }
+        console.log('从 URL 参数获取 user_id (Ruanftrix):', parsed)
+        return { userId: parsed, provider: 'ruanftrix' }
       }
     }
 
@@ -47,13 +47,13 @@ function extractUserId(request: NextRequest): { userId: number; provider: string
       const provider = oauthUser.provider || oauthUser.source
       
       // 检查 OAuth 提供者
-      if (provider === 'ruanm' || provider === 'github') {
-        // Ruanm OAuth 取 user-id
+      if (provider === 'ruanftrix' || provider === 'github') {
+        // Ruanftrix OAuth 取 user-id
         if (oauthUser['user-id']) {
-          const ruanmUserId = parseInt(oauthUser['user-id'], 10)
-          if (!isNaN(ruanmUserId)) {
-            console.log(`从 ${provider.toUpperCase()} OAuth 获取 user_id:`, ruanmUserId)
-            return { userId: ruanmUserId, provider }
+          const userIdFromOAuth = parseInt(oauthUser['user-id'], 10)
+          if (!isNaN(userIdFromOAuth)) {
+            console.log(`从 ${provider.toUpperCase()} OAuth 获取 user_id:`, userIdFromOAuth)
+            return { userId: userIdFromOAuth, provider }
           }
         }
         
@@ -124,7 +124,7 @@ export async function POST(request: NextRequest) {
     if (!authResult) {
       console.warn(`[${requestId}] 未认证的用户或非允许的 OAuth 提供者`)
       return NextResponse.json(
-        { success: false, error: '未认证：只允许使用 Ruanm 账号或 GitHub 账号登录的用户上传工具' },
+        { success: false, error: '未认证：只允许使用 Ruanftrix 账号或 GitHub 账号登录的用户上传工具' },
         { status: 403 }
       )
     }

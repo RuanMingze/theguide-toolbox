@@ -1,87 +1,95 @@
-import { NextResponse } from 'next/server'
-import type { NextRequest } from 'next/server'
-
 export const runtime = 'edge'
 
-export async function GET(request: NextRequest) {
+import { NextRequest, NextResponse } from 'next/server'
+
+const OAUTH_TOKEN_URL = 'https://www.ruanftrix.cn/oauth/token'
+
+export async function POST(request: NextRequest) {
   try {
-    const searchParams = request.nextUrl.searchParams
-    const code = searchParams.get('code')
-    const state = searchParams.get('state')
-    const user_profile = searchParams.get('user_profile')
+    let body
+    try {
+      body = await request.json()
+    } catch {
+      return NextResponse.json(
+        { error: 'Invalid JSON body' },
+        { status: 400 }
+      )
+    }
+
+    const { code, redirect_uri } = body
+
+    console.log('Received body:', JSON.stringify({ code, redirect_uri }))
+    console.log('RUANM_OAUTH_CLIENT_ID:', process.env.RUANM_OAUTH_CLIENT_ID)
+    console.log('RUANM_OAUTH_CLIENT_SECRET:', process.env.RUANM_OAUTH_CLIENT_SECRET)
+    console.log('RUANM_OAUTH_REDIRECT_URI:', process.env.RUANM_OAUTH_REDIRECT_URI)
 
     if (!code) {
-      return NextResponse.redirect(new URL('/?error=oauth_failed', request.url))
+      return NextResponse.json(
+        { error: 'Missing authorization code' },
+        { status: 400 }
+      )
     }
 
-    // 验证 CSRF state 参数
-    const savedState = request.cookies.get('oauth_state')?.value
-    if (!state || !savedState || state !== savedState) {
-      console.error('CSRF state mismatch')
-      return NextResponse.redirect(new URL('/?error=csrf_failed', request.url))
-    }
-
-    const clientSecret = process.env.RUANM_OAUTH_CLIENT_SECRET
     const clientId = process.env.RUANM_OAUTH_CLIENT_ID
-    const baseUrl = process.env.RUANM_OAUTH_BASE_URL
+    const clientSecret = process.env.RUANM_OAUTH_CLIENT_SECRET
+    const expectedRedirectUri = process.env.RUANM_OAUTH_REDIRECT_URI || redirect_uri
 
-    if (!clientSecret || !clientId || !baseUrl) {
-      return NextResponse.redirect(new URL('/?error=oauth_config_error', request.url))
+    if (!clientId || !clientSecret) {
+      console.error('OAuth configuration error: missing clientId or clientSecret', {
+        hasClientId: !!clientId,
+        hasClientSecret: !!clientSecret
+      })
+      return NextResponse.json(
+        { error: 'OAuth configuration error', details: 'Missing client credentials' },
+        { status: 500 }
+      )
     }
 
-    const tokenResponse = await fetch(`${baseUrl}/oauth/token`, {
+    const requestBody = {
+      grant_type: 'authorization_code',
+      code,
+      client_id: clientId,
+      client_secret: clientSecret,
+      redirect_uri: expectedRedirectUri,
+    }
+
+    console.log('OAuth token request body:', JSON.stringify(requestBody))
+
+    const tokenResponse = await fetch(OAUTH_TOKEN_URL, {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
       },
-      body: JSON.stringify({
-        grant_type: 'authorization_code',
-        client_id: clientId,
-        client_secret: clientSecret,
-        code: code,
-        redirect_uri: process.env.RUANM_OAUTH_REDIRECT_URI,
-      }),
+      body: JSON.stringify(requestBody),
     })
 
+    const responseText = await tokenResponse.text()
+    console.log('OAuth token response status:', tokenResponse.status)
+    console.log('OAuth token response body:', responseText)
+
     if (!tokenResponse.ok) {
-      return NextResponse.redirect(new URL('/?error=token_exchange_failed', request.url))
+      return NextResponse.json(
+        { error: 'Failed to exchange authorization code', details: responseText },
+        { status: tokenResponse.status }
+      )
     }
 
-    const tokenData = await tokenResponse.json()
-
-    const response = NextResponse.redirect(new URL('/?logged_in=true', request.url))
-
-    if (tokenData.access_token) {
-      response.cookies.set('oauth_access_token', tokenData.access_token, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: 60 * 60 * 24 * 7,
-        path: '/',
-      })
+    let tokenData
+    try {
+      tokenData = JSON.parse(responseText)
+    } catch {
+      return NextResponse.json(
+        { error: 'Invalid token response', details: responseText },
+        { status: 500 }
+      )
     }
 
-    if (user_profile) {
-      try {
-        const userProfile = JSON.parse(user_profile)
-        response.cookies.set('oauth_user_profile', JSON.stringify(userProfile), {
-          httpOnly: false,
-          secure: process.env.NODE_ENV === 'production',
-          sameSite: 'lax',
-          maxAge: 60 * 60 * 24 * 7,
-          path: '/',
-        })
-      } catch (e) {
-        console.error('Failed to parse user profile:', e)
-      }
-    }
-
-    // 删除已使用的 state cookie
-    response.cookies.delete('oauth_state')
-
-    return response
+    return NextResponse.json(tokenData)
   } catch (error) {
-    console.error('OAuth callback error:', error)
-    return NextResponse.redirect(new URL('/?error=oauth_error', request.url))
+    console.error('OAuth token exchange error:', error)
+    return NextResponse.json(
+      { error: 'Internal server error', details: error instanceof Error ? error.message : String(error) },
+      { status: 500 }
+    )
   }
 }

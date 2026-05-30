@@ -14,7 +14,7 @@ interface AuthState {
   user: User | null
   isAuthenticated: boolean
   isLoading: boolean
-  login: (method?: 'ruanm' | 'github' | 'discord') => void
+  login: (method?: 'ruanftrix' | 'github' | 'discord') => void
   logout: () => void
 }
 
@@ -41,7 +41,7 @@ export function useAuth(): AuthState {
     setIsLoading(false)
   }, [])
 
-  const login = async (method: 'ruanm' | 'github' | 'discord' = 'ruanm') => {
+  const login = async (method: 'ruanftrix' | 'github' | 'discord' = 'ruanftrix') => {
     try {
       if (method === 'github') {
         const response = await fetch('/api/oauth/github/authorize')

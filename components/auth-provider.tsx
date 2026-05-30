@@ -8,13 +8,13 @@ interface UserProfile {
   email: string
   avatar_url: string
   has_beta_access: boolean
-  provider?: 'ruanm' | 'github' | 'discord'
+  provider?: 'ruanftrix' | 'github' | 'discord'
   github_login?: string
   discord_username?: string
   discord_discriminator?: string
 }
 
-export type LoginMethod = 'ruanm' | 'github' | 'discord'
+export type LoginMethod = 'ruanftrix' | 'github' | 'discord'
 
 interface AuthContextType {
   user: UserProfile | null
@@ -100,7 +100,7 @@ function AuthProviderContent({ children }: { children: ReactNode }) {
     }
   }
 
-  async function login(method: LoginMethod = 'ruanm') {
+  async function login(method: LoginMethod = 'ruanftrix') {
     try {
       if (method === 'github') {
         const response = await fetch('/api/oauth/github/authorize')

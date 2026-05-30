@@ -19,19 +19,19 @@ export function Footer() {
 
         {/* Copyright Text */}
         <p className="text-sm text-muted-foreground">
-          © {new Date().getFullYear()} Ruanm. All rights reserved.
+          © {new Date().getFullYear()} Ruanftrix. All rights reserved.
         </p>
 
         {/* Contact Links */}
         <div className="flex items-center gap-4">
           {/* Email Contact */}
           <a
-            href="mailto:support@ruanmgjx.dpdns.org"
+            href="mailto:support@ruanftrix.cn"
             className="flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
-            title="发送邮件至 support@ruanmgjx.dpdns.org"
+            title="发送邮件至 support@ruanftrix.cn"
           >
             <Mail className="h-4 w-4" />
-            <span className="hidden sm:inline">support@ruanmgjx.dpdns.org</span>
+            <span className="hidden sm:inline">support@ruanftrix.cn</span>
             <span className="sm:hidden">Email</span>
           </a>
 
@@ -56,7 +56,7 @@ export function Footer() {
         <div className="flex items-center gap-2 text-xs text-muted-foreground">
           <span>Made with</span>
           <Heart className="h-3 w-3 fill-red-500 text-red-500" />
-          <span>by Ruanm</span>
+          <span>by Ruanftrix</span>
         </div>
       </div>
     </div>

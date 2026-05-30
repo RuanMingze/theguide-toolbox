@@ -132,7 +132,7 @@ export default function FeedbackPage() {
                   className="w-full rounded-lg border border-border bg-background px-4 py-3 text-foreground placeholder:text-muted-foreground focus:border-primary focus:outline-none focus:ring-2 focus:ring-primary/20"
                 />
                 <p className="mt-1 text-xs text-muted-foreground">
-                  不填写将使用 no-reply@ruanmgjx.dpdns.org
+                  不填写将使用 no-reply@ruanftrix.cn
                 </p>
               </div>
             )}
@@ -220,7 +220,7 @@ export default function FeedbackPage() {
               <h3 className="font-medium text-foreground">直接邮件</h3>
             </div>
             <p className="text-sm text-muted-foreground">
-              发送邮件至 support@ruanmgjx.dpdns.org
+              发送邮件至 support@ruanftrix.cn
             </p>
           </div>
         </div>

@@ -271,6 +271,80 @@ const sites: Site[] = [
   { name: "Arc Browser", url: "https://arc.net", description: "现代化浏览器", category: "效率工具" },
   { name: "Raycast", url: "https://raycast.com", description: "macOS 效率启动器", category: "效率工具" },
   { name: "Zapier", url: "https://zapier.com", description: "工作流自动化工具", category: "效率工具" },
+  
+  // 更多 AI 工具
+  { name: "Gemini", url: "https://gemini.google.com", description: "Google AI 助手", category: "AI 工具" },
+  { name: "Copilot", url: "https://copilot.microsoft.com", description: "微软 AI 助手", category: "AI 工具" },
+  { name: " Poe", url: "https://poe.com", description: "多合一 AI 聊天平台", category: "AI 工具" },
+  { name: "Character.AI", url: "https://character.ai", description: "AI 角色扮演聊天", category: "AI 工具" },
+  { name: "Leonardo.ai", url: "https://leonardo.ai", description: "AI 游戏资产生成", category: "AI 工具" },
+  { name: "Suno AI", url: "https://suno.ai", description: "AI 音乐生成", category: "AI 工具" },
+  { name: "Udio", url: "https://udio.com", description: "AI 音乐创作", category: "AI 工具" },
+  { name: "Kling AI", url: "https://klingai.com", description: "AI 视频生成", category: "AI 工具" },
+  { name: "Luma AI", url: "https://lumalabs.ai", description: "AI 视频与 3D 生成", category: "AI 工具" },
+  { name: "Ideogram", url: "https://ideogram.ai", description: "AI 图像与文字设计", category: "AI 工具" },
+  
+  // 更多开发工具
+  { name: "npm", url: "https://npmjs.com", description: "Node.js 包管理器", category: "开发工具" },
+  { name: "pnpm", url: "https://pnpm.io", description: "快速节省空间的 npm", category: "开发工具" },
+  { name: "Yarn", url: "https://yarnpkg.com", description: "前端包管理工具", category: "开发工具" },
+  { name: "Docker", url: "https://docker.com", description: "容器化平台", category: "开发工具" },
+  { name: "Kubernetes", url: "https://kubernetes.io", description: "容器编排系统", category: "开发工具" },
+  { name: "Vercel CLI", url: "https://vercel.com/docs/cli", description: "Vercel 命令行工具", category: "开发工具" },
+  { name: "ngrok", url: "https://ngrok.com", description: "内网穿透工具", category: "开发工具" },
+  { name: "Postwoman", url: "https://postwoman.io", description: "开源 API 测试工具", category: "开发工具" },
+  { name: "Insomnia", url: "https://insomnia.rest", description: "API 客户端", category: "开发工具" },
+  { name: "TablePlus", url: "https://tableplus.com", description: "数据库管理工具", category: "开发工具" },
+  
+  // 更多设计资源
+  { name: "Shutterstock", url: "https://shutterstock.com", description: "商业图片视频素材", category: "设计资源" },
+  { name: "Getty Images", url: "https://gettyimages.com", description: "高端图片库", category: "设计资源" },
+  { name: "Adobe Stock", url: "https://stock.adobe.com", description: "Adobe 素材库", category: "设计资源" },
+  { name: "Envato Elements", url: "https://elements.envato.com", description: "创意资源订阅", category: "设计资源" },
+  { name: "Creative Market", url: "https://creativemarket.com", description: "设计素材市场", category: "设计资源" },
+  { name: "Noun Project", url: "https://thenounproject.com", description: "图标库", category: "设计资源" },
+  { name: "Flaticon", url: "https://flaticon.com", description: "免费图标下载", category: "设计资源" },
+  { name: "SVG Repo", url: "https://svgrepo.com", description: "免费 SVG 矢量图", category: "设计资源" },
+  { name: "Haikei", url: "https://haikei.app", description: "SVG 形状生成器", category: "设计资源" },
+  { name: "Get Waves", url: "https://getwaves.io", description: "波浪 SVG 生成", category: "设计资源" },
+  { name: "Glassmorphism", url: "https://glassmorphism.com", description: "毛玻璃效果生成", category: "设计资源" },
+  { name: "Neumorphism", url: "https://neumorphism.io", description: "新拟态风格生成", category: "设计资源" },
+  
+  // 更多学习资源
+  { name: "W3Schools", url: "https://w3schools.com", description: "Web 技术教程", category: "学习资源" },
+  { name: "CSS-Tricks", url: "https://css-tricks.com", description: "CSS 技术博客", category: "学习资源" },
+  { name: "Smashing Magazine", url: "https://smashingmagazine.com", description: "设计开发杂志", category: "学习资源" },
+  { name: "DEV Community", url: "https://dev.to", description: "开发者社区", category: "学习资源" },
+  { name: "Hashnode", url: "https://hashnode.com", description: "开发者博客平台", category: "学习资源" },
+  { name: "Medium", url: "https://medium.com", description: "知识分享平台", category: "学习资源" },
+  { name: "Hacker News", url: "https://news.ycombinator.com", description: "科技新闻", category: "学习资源" },
+  { name: "Product Hunt", url: "https://producthunt.com", description: "新产品发现平台", category: "学习资源" },
+  { name: "Indie Hackers", url: "https://indiehackers.com", description: "独立开发者社区", category: "学习资源" },
+  { name: "GitHub Trending", url: "https://github.com/trending", description: "GitHub 热门项目", category: "学习资源" },
+  
+  // 更多云服务
+  { name: "Upstash", url: "https://upstash.com", description: "无服务器 Redis", category: "云服务" },
+  { name: "Axiom", url: "https://axiom.co", description: "日志分析平台", category: "云服务" },
+  { name: "Better Stack", url: "https://betterstack.com", description: "监控与日志", category: "云服务" },
+  { name: "Cronitor", url: "https://cronitor.io", description: "定时任务监控", category: "云服务" },
+  { name: "Healthchecks", url: "https://healthchecks.io", description: "定时任务检查", category: "云服务" },
+  { name: "Blobfolio", url: "https://blobfolio.com", description: "代码质量分析", category: "云服务" },
+  { name: "BuiltWith", url: "https://builtwith.com", description: "网站技术分析", category: "云服务" },
+  { name: "SimilarWeb", url: "https://similarweb.com", description: "网站流量分析", category: "云服务" },
+  { name: "PageSpeed", url: "https://pagespeed.web.dev", description: "网页性能测试", category: "云服务" },
+  { name: "GTmetrix", url: "https://gtmetrix.com", description: "网站性能分析", category: "云服务" },
+  
+  // 更多效率工具
+  { name: "Calendly", url: "https://calendly.com", description: "日程安排工具", category: "效率工具" },
+  { name: "Grammarly", url: "https://grammarly.com", description: "语法检查工具", category: "效率工具" },
+  { name: "DeepL", url: "https://deepl.com", description: "AI 翻译工具", category: "效率工具" },
+  { name: "Otter.ai", url: "https://otter.ai", description: "语音转文字", category: "效率工具" },
+  { name: "Descript", url: "https://descript.com", description: "视频编辑工具", category: "效率工具" },
+  { name: "CleanShot", url: "https://cleanshot.com", description: "截图工具", category: "效率工具" },
+  { name: "Alfred", url: "https://alfredapp.com", description: "macOS 效率工具", category: "效率工具" },
+  { name: "Bartender", url: "https://macbartender.com", description: "菜单栏管理", category: "效率工具" },
+  { name: "Hazel", url: "https://noodlesoft.com", description: "文件自动整理", category: "效率工具" },
+  { name: "Keyboard Maestro", url: "https://keyboardmaestro.com", description: "键盘宏工具", category: "效率工具" },
 ]
 
 const categories = Array.from(new Set(sites.map(site => site.category)))

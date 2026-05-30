@@ -1,7 +1,7 @@
 import { MetadataRoute } from 'next'
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://theguide.ruanmgjx.dpdns.org'
+  const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://toolbox.ruanftrix.cn'
   
   return [
     {
