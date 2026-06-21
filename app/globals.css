@@ -1,53 +1,100 @@
 @import 'tailwindcss';
 @import 'tw-animate-css';
 
+@custom-variant dark (&:is(.dark *));
+
+/* ============================================================
+   设计系统 - 双主题（浅色默认 + 深色）
+   品牌主色：橙色
+   中性色：冷灰调
+   ============================================================ */
+
 :root {
   /* 自定义壁纸和毛玻璃 */
   --custom-wallpaper: none;
-  --glass-bg: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(255, 255, 255, 0.55);
   --glass-blur: 20px;
   /* 液体玻璃参数 */
   --lg-blur: 50px;
   --lg-refraction: 200%;
-  
-  --background: oklch(0.13 0.01 250);
-  --foreground: oklch(0.95 0.005 250);
-  --card: oklch(0.17 0.01 250);
-  --card-foreground: oklch(0.95 0.005 250);
-  --popover: oklch(0.17 0.01 250);
-  --popover-foreground: oklch(0.95 0.005 250);
-  --primary: oklch(0.646 0.222 41.116);
-  --primary-foreground: oklch(0.13 0.01 250);
-  --secondary: oklch(0.22 0.01 250);
-  --secondary-foreground: oklch(0.95 0.005 250);
-  --muted: oklch(0.22 0.01 250);
-  --muted-foreground: oklch(0.65 0.02 250);
-  --accent: oklch(0.6 0.18 180);
-  --accent-foreground: oklch(0.13 0.01 250);
-  --destructive: oklch(0.396 0.141 25.723);
-  --destructive-foreground: oklch(0.637 0.237 25.331);
-  --border: oklch(0.25 0.01 250);
-  --input: oklch(0.22 0.01 250);
-  --ring: oklch(0.646 0.222 41.116);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --radius: 0.75rem;
-  --sidebar: oklch(0.15 0.01 250);
-  --sidebar-foreground: oklch(0.95 0.005 250);
-  --sidebar-primary: oklch(0.646 0.222 41.116);
-  --sidebar-primary-foreground: oklch(0.13 0.01 250);
-  --sidebar-accent: oklch(0.22 0.01 250);
-  --sidebar-accent-foreground: oklch(0.95 0.005 250);
-  --sidebar-border: oklch(0.25 0.01 250);
-  --sidebar-ring: oklch(0.646 0.222 41.116);
+
+  /* ---- 浅色主题 ---- */
+  --background: oklch(0.985 0.003 250);
+  --foreground: oklch(0.22 0.02 255);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.22 0.02 255);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.22 0.02 255);
+  --primary: oklch(0.67 0.2 41.5);
+  --primary-foreground: oklch(0.99 0.01 80);
+  --secondary: oklch(0.96 0.006 250);
+  --secondary-foreground: oklch(0.28 0.02 255);
+  --muted: oklch(0.965 0.005 250);
+  --muted-foreground: oklch(0.52 0.02 255);
+  --accent: oklch(0.95 0.02 41);
+  --accent-foreground: oklch(0.3 0.05 41);
+  --destructive: oklch(0.58 0.21 25);
+  --destructive-foreground: oklch(0.99 0.01 80);
+  --border: oklch(0.91 0.006 250);
+  --input: oklch(0.93 0.006 250);
+  --ring: oklch(0.67 0.2 41.5);
+  --chart-1: oklch(0.67 0.2 41.5);
+  --chart-2: oklch(0.6 0.13 200);
+  --chart-3: oklch(0.55 0.12 260);
+  --chart-4: oklch(0.7 0.16 145);
+  --chart-5: oklch(0.65 0.2 350);
+  --radius: 0.875rem;
+  --sidebar: oklch(0.985 0.003 250);
+  --sidebar-foreground: oklch(0.22 0.02 255);
+  --sidebar-primary: oklch(0.67 0.2 41.5);
+  --sidebar-primary-foreground: oklch(0.99 0.01 80);
+  --sidebar-accent: oklch(0.96 0.006 250);
+  --sidebar-accent-foreground: oklch(0.28 0.02 255);
+  --sidebar-border: oklch(0.91 0.006 250);
+  --sidebar-ring: oklch(0.67 0.2 41.5);
+}
+
+.dark {
+  /* ---- 深色主题 ---- */
+  --glass-bg: rgba(20, 22, 28, 0.55);
+
+  --background: oklch(0.14 0.012 255);
+  --foreground: oklch(0.96 0.004 250);
+  --card: oklch(0.18 0.013 255);
+  --card-foreground: oklch(0.96 0.004 250);
+  --popover: oklch(0.19 0.013 255);
+  --popover-foreground: oklch(0.96 0.004 250);
+  --primary: oklch(0.7 0.19 45);
+  --primary-foreground: oklch(0.16 0.02 255);
+  --secondary: oklch(0.24 0.012 255);
+  --secondary-foreground: oklch(0.96 0.004 250);
+  --muted: oklch(0.23 0.012 255);
+  --muted-foreground: oklch(0.68 0.015 255);
+  --accent: oklch(0.3 0.05 45);
+  --accent-foreground: oklch(0.92 0.03 60);
+  --destructive: oklch(0.62 0.21 25);
+  --destructive-foreground: oklch(0.97 0.01 80);
+  --border: oklch(0.27 0.012 255);
+  --input: oklch(0.25 0.012 255);
+  --ring: oklch(0.7 0.19 45);
+  --chart-1: oklch(0.7 0.19 45);
+  --chart-2: oklch(0.65 0.13 200);
+  --chart-3: oklch(0.62 0.12 260);
+  --chart-4: oklch(0.72 0.16 145);
+  --chart-5: oklch(0.68 0.2 350);
+  --sidebar: oklch(0.16 0.012 255);
+  --sidebar-foreground: oklch(0.96 0.004 250);
+  --sidebar-primary: oklch(0.7 0.19 45);
+  --sidebar-primary-foreground: oklch(0.16 0.02 255);
+  --sidebar-accent: oklch(0.24 0.012 255);
+  --sidebar-accent-foreground: oklch(0.96 0.004 250);
+  --sidebar-border: oklch(0.27 0.012 255);
+  --sidebar-ring: oklch(0.7 0.19 45);
 }
 
 @theme inline {
-  --font-sans: 'Geist', 'Geist Fallback';
-  --font-mono: 'Geist Mono', 'Geist Mono Fallback';
+  --font-sans: var(--font-inter), 'Inter', 'Geist', sans-serif;
+  --font-mono: 'Geist Mono', 'Geist Mono Fallback', monospace;
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -93,142 +140,136 @@
   html, body {
     @apply text-foreground;
     /* 壁纸应该在主题背景之上显示 */
-    background-image: var(--custom-wallpaper, none) !important;
-    background-size: cover !important;
-    background-position: center !important;
-    background-attachment: fixed !important;
-    background-repeat: no-repeat !important;
+    background-image: var(--custom-wallpaper, none);
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
     /* 背景色由主题变量控制，但不影响壁纸 */
     background-color: var(--background);
   }
+  body {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+}
+
+/* 平滑的主题切换过渡 */
+html.theme-transition,
+html.theme-transition *,
+html.theme-transition *::before,
+html.theme-transition *::after {
+  transition: background-color 0.3s ease, border-color 0.3s ease,
+    color 0.3s ease, fill 0.3s ease, stroke 0.3s ease !important;
 }
 
 /* 毛玻璃效果 */
 .glass {
   background: var(--glass-bg);
-  -webkit-backdrop-filter: blur(var(--glass-blur));
-  backdrop-filter: blur(var(--glass-blur));
-}
-
-/* 导航栏应用毛玻璃 */
-header {
-  background: var(--glass-bg, oklch(0.98 0.005 250 / 0.8)) !important;
-  -webkit-backdrop-filter: blur(var(--glass-blur, 20px)) !important;
-  backdrop-filter: blur(var(--glass-blur, 20px)) !important;
-}
-
-.dark header {
-  background: var(--glass-bg, oklch(0.13 0.01 250 / 0.8)) !important;
+  -webkit-backdrop-filter: blur(var(--glass-blur)) saturate(150%);
+  backdrop-filter: blur(var(--glass-blur)) saturate(150%);
 }
 
 /* ============================================
    iOS 26 液态玻璃效果 - 真正的折射与边缘反射
-   参考: Vercel 官网、iOS 26 Control Center
-   关键特性:
-   - 背景折射/位移效果 (feDisplacementMap)
-   - 边缘高光反射 (多层渐变 + box-shadow)
-   - 色差效果 (Chromatic Aberration)
-   - 动态阴影系统
+   双主题适配：通过 CSS 变量在浅色/深色下翻转高光与阴影
    ============================================ */
 
-/* 液态玻璃 CSS 变量 */
+/* 液态玻璃 CSS 变量 - 浅色默认 */
 .liquid-glass-enabled {
   /* 边缘反射颜色 */
-  --lg-edge-top: rgba(255, 255, 255, 0.7);
-  --lg-edge-left: rgba(255, 255, 255, 0.5);
-  --lg-edge-bottom: rgba(0, 0, 0, 0.12);
-  --lg-edge-right: rgba(0, 0, 0, 0.08);
+  --lg-edge-top: rgba(255, 255, 255, 0.85);
+  --lg-edge-left: rgba(255, 255, 255, 0.6);
+  --lg-edge-bottom: rgba(0, 0, 0, 0.06);
+  --lg-edge-right: rgba(0, 0, 0, 0.04);
   /* 镜面高光 */
   --lg-specular: rgba(255, 255, 255, 0.95);
-  --lg-specular-soft: rgba(255, 255, 255, 0.3);
+  --lg-specular-soft: rgba(255, 255, 255, 0.5);
   /* 玻璃着色 */
-  --lg-tint: rgba(255, 255, 255, 0.03);
+  --lg-tint: rgba(255, 255, 255, 0.45);
+  --lg-surface: rgba(255, 255, 255, 0.55);
+  --lg-surface-2: rgba(255, 255, 255, 0.35);
   /* 阴影 */
-  --lg-shadow-soft: rgba(0, 0, 0, 0.15);
-  --lg-shadow-hard: rgba(0, 0, 0, 0.25);
+  --lg-shadow-soft: rgba(15, 23, 42, 0.08);
+  --lg-shadow-hard: rgba(15, 23, 42, 0.12);
+  --lg-ring: rgba(15, 23, 42, 0.06);
   /* 色差偏移 */
   --lg-aberration-r: 1.5px;
   --lg-aberration-b: -1.5px;
 }
 
+/* 深色下翻转玻璃材质参数 */
+.dark .liquid-glass-enabled,
+.liquid-glass-enabled.dark {
+  --lg-edge-top: rgba(255, 255, 255, 0.55);
+  --lg-edge-left: rgba(255, 255, 255, 0.35);
+  --lg-edge-bottom: rgba(0, 0, 0, 0.35);
+  --lg-edge-right: rgba(0, 0, 0, 0.25);
+  --lg-specular: rgba(255, 255, 255, 0.7);
+  --lg-specular-soft: rgba(255, 255, 255, 0.22);
+  --lg-tint: rgba(255, 255, 255, 0.04);
+  --lg-surface: rgba(255, 255, 255, 0.08);
+  --lg-surface-2: rgba(255, 255, 255, 0.02);
+  --lg-shadow-soft: rgba(0, 0, 0, 0.35);
+  --lg-shadow-hard: rgba(0, 0, 0, 0.5);
+  --lg-ring: rgba(255, 255, 255, 0.12);
+}
+
 /* ========== 液态玻璃卡片 ========== */
 .liquid-glass-enabled .bg-card {
-  /* 核心：使用 SVG 滤镜实现折射 */
   filter: url(#liquid-glass-refraction);
-  
-  /* 背景模糊 + 饱和度增强 - 仅用于不支持 SVG 滤镜的浏览器 */
-  -webkit-backdrop-filter: 
-    blur(var(--lg-blur, 40px)) 
+
+  -webkit-backdrop-filter:
+    blur(var(--lg-blur, 40px))
     saturate(180%)
-    brightness(1.08)
-    contrast(1.05);
-  backdrop-filter: 
-    blur(var(--lg-blur, 40px)) 
+    brightness(1.04)
+    contrast(1.02);
+  backdrop-filter:
+    blur(var(--lg-blur, 40px))
     saturate(180%)
-    brightness(1.08)
-    contrast(1.05);
-  
-  /* 玻璃材质背景 - 半透明渐变 */
-  background: 
-    /* 主体：微妙的渐变增加深度感 */
+    brightness(1.04)
+    contrast(1.02);
+
+  background:
     linear-gradient(
       145deg,
-      rgba(255, 255, 255, 0.08) 0%,
-      rgba(255, 255, 255, 0.02) 50%,
-      rgba(255, 255, 255, 0.05) 100%
+      var(--lg-surface) 0%,
+      var(--lg-surface-2) 50%,
+      var(--lg-surface) 100%
     ),
     var(--lg-tint) !important;
-  
-  /* 移除默认边框 */
+
   border: none !important;
   border-radius: 1.5rem !important;
-  
-  /* 复杂阴影系统 - 模拟真实玻璃 */
-  box-shadow: 
-    /* ---- 外部阴影 ---- */
-    /* 主阴影 - 深度 */
+
+  box-shadow:
     0 20px 40px -10px var(--lg-shadow-hard),
     0 10px 20px -5px var(--lg-shadow-soft),
-    /* 边缘发光 */
-    0 0 0 0.5px rgba(255, 255, 255, 0.2),
-    
-    /* ---- 内部阴影 (边缘反射) ---- */
-    /* 顶部高光 - 最亮 */
+    0 0 0 0.5px var(--lg-ring),
     inset 0 1px 0 var(--lg-specular),
     inset 0 2px 4px var(--lg-specular-soft),
-    /* 左侧高光 */
     inset 1px 0 0 var(--lg-edge-left),
-    inset 2px 0 3px rgba(255, 255, 255, 0.15),
-    /* 底部暗边 */
     inset 0 -1px 0 var(--lg-edge-bottom),
-    inset 0 -2px 3px rgba(0, 0, 0, 0.06),
-    /* 右侧暗边 */
-    inset -1px 0 0 var(--lg-edge-right),
-    inset -2px 0 3px rgba(0, 0, 0, 0.04) !important;
-  
+    inset -1px 0 0 var(--lg-edge-right) !important;
+
   position: relative;
   overflow: hidden;
   transform-style: preserve-3d;
-  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+  transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1),
               box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
-/* 卡片悬停 - 轻微上浮 + 阴影增强 */
 .liquid-glass-enabled .bg-card:hover {
   transform: translateY(-3px) scale(1.005);
-  box-shadow: 
+  box-shadow:
     0 25px 50px -12px var(--lg-shadow-hard),
     0 15px 30px -8px var(--lg-shadow-soft),
-    0 0 0 0.5px rgba(255, 255, 255, 0.25),
-    0 0 60px rgba(255, 255, 255, 0.03),
+    0 0 0 0.5px var(--lg-ring),
     inset 0 1px 0 var(--lg-specular),
     inset 0 2px 6px var(--lg-specular-soft),
     inset 1px 0 0 var(--lg-edge-left),
-    inset 2px 0 4px rgba(255, 255, 255, 0.18),
     inset 0 -1px 0 var(--lg-edge-bottom),
-    inset 0 -2px 4px rgba(0, 0, 0, 0.08),
-    inset -1px 0 0 var(--lg-edge-right),
-    inset -2px 0 4px rgba(0, 0, 0, 0.05) !important;
+    inset -1px 0 0 var(--lg-edge-right) !important;
 }
 
 /* ---- 顶部边缘高光条 (镜面反射) ---- */
@@ -242,11 +283,9 @@ header {
   background: linear-gradient(
     90deg,
     transparent 0%,
-    rgba(255, 255, 255, 0.2) 15%,
-    rgba(255, 255, 255, 0.7) 35%,
-    rgba(255, 255, 255, 0.9) 50%,
-    rgba(255, 255, 255, 0.7) 65%,
-    rgba(255, 255, 255, 0.2) 85%,
+    var(--lg-specular-soft) 20%,
+    var(--lg-specular) 50%,
+    var(--lg-specular-soft) 80%,
     transparent 100%
   );
   pointer-events: none;
@@ -260,11 +299,9 @@ header {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  /* 红蓝通道偏移模拟色差 */
   box-shadow:
-    inset var(--lg-aberration-r) 0 0 rgba(255, 120, 120, 0.025),
-    inset var(--lg-aberration-b) 0 0 rgba(120, 120, 255, 0.025),
-    inset 0 0 30px rgba(255, 255, 255, 0.01);
+    inset var(--lg-aberration-r) 0 0 rgba(255, 120, 120, 0.02),
+    inset var(--lg-aberration-b) 0 0 rgba(120, 120, 255, 0.02);
   pointer-events: none;
   z-index: 15;
   mix-blend-mode: screen;
@@ -273,70 +310,50 @@ header {
 /* ========== 液态玻璃导航栏 ========== */
 .liquid-glass-enabled header {
   filter: url(#liquid-glass-refraction-subtle);
-  
-  -webkit-backdrop-filter: 
-    blur(calc(var(--lg-blur, 40px) * 0.7)) 
+
+  -webkit-backdrop-filter:
+    blur(calc(var(--lg-blur, 40px) * 0.6))
     saturate(150%)
-    brightness(1.05);
-  backdrop-filter: 
-    blur(calc(var(--lg-blur, 40px) * 0.7)) 
+    brightness(1.03);
+  backdrop-filter:
+    blur(calc(var(--lg-blur, 40px) * 0.6))
     saturate(150%)
-    brightness(1.05);
-  
-  background: 
+    brightness(1.03);
+
+  background:
     linear-gradient(
       180deg,
-      rgba(255, 255, 255, 0.06) 0%,
-      rgba(255, 255, 255, 0.02) 100%
+      var(--lg-surface) 0%,
+      var(--lg-surface-2) 100%
     ) !important;
-  
+
   border-bottom: none !important;
-  
-  box-shadow: 
-    0 4px 25px rgba(0, 0, 0, 0.08),
-    0 1px 2px rgba(0, 0, 0, 0.04),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08) !important;
+
+  box-shadow:
+    0 4px 25px var(--lg-shadow-soft),
+    0 1px 2px var(--lg-shadow-soft),
+    inset 0 1px 0 var(--lg-specular),
+    inset 0 -1px 0 var(--lg-edge-bottom) !important;
 }
 
 /* ========== 液态玻璃按钮 ========== */
 .liquid-glass-enabled button.bg-primary,
 .liquid-glass-enabled a.bg-primary {
-  filter: url(#liquid-glass-refraction-subtle);
-  
-  -webkit-backdrop-filter: blur(25px) saturate(160%) brightness(1.1);
-  backdrop-filter: blur(25px) saturate(160%) brightness(1.1);
-  
-  background: 
-    linear-gradient(
-      145deg,
-      rgba(255, 255, 255, 0.12) 0%,
-      rgba(255, 255, 255, 0.04) 100%
-    ) !important;
-  
-  border: none !important;
-  
-  box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.12),
-    0 2px 4px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.08),
-    inset 1px 0 0 rgba(255, 255, 255, 0.2),
-    inset -1px 0 0 rgba(0, 0, 0, 0.04) !important;
-  
+  -webkit-backdrop-filter: blur(20px) saturate(160%) brightness(1.06);
+  backdrop-filter: blur(20px) saturate(160%) brightness(1.06);
+
+  box-shadow:
+    0 4px 12px var(--lg-shadow-soft),
+    0 2px 4px var(--lg-shadow-soft),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.08) !important;
+
   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .liquid-glass-enabled button.bg-primary:hover,
 .liquid-glass-enabled a.bg-primary:hover {
   transform: translateY(-1px) scale(1.02);
-  box-shadow: 
-    0 6px 18px rgba(0, 0, 0, 0.15),
-    0 3px 6px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.6),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.1),
-    inset 1px 0 0 rgba(255, 255, 255, 0.25),
-    inset -1px 0 0 rgba(0, 0, 0, 0.05) !important;
 }
 
 .liquid-glass-enabled button.bg-primary:active,
@@ -345,71 +362,35 @@ header {
   transition-duration: 0.1s;
 }
 
-/* ========== 液态玻璃输入框 ========== */
-.liquid-glass-enabled input,
-.liquid-glass-enabled textarea,
-.liquid-glass-enabled select {
-  -webkit-backdrop-filter: blur(12px) saturate(110%);
-  backdrop-filter: blur(12px) saturate(110%);
-  
-  background: rgba(255, 255, 255, 0.04) !important;
-  
-  border: 1px solid rgba(255, 255, 255, 0.1) !important;
-  
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.04),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.08);
-  
-  transition: all 0.2s ease;
-}
-
-.liquid-glass-enabled input:focus,
-.liquid-glass-enabled textarea:focus,
-.liquid-glass-enabled select:focus {
-  border-color: rgba(255, 255, 255, 0.2) !important;
-  box-shadow:
-    inset 0 1px 2px rgba(0, 0, 0, 0.04),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
-    0 0 0 2px rgba(255, 255, 255, 0.08),
-    0 0 15px rgba(255, 255, 255, 0.03);
-}
-
 /* ========== 液态玻璃弹窗 ========== */
 .liquid-glass-enabled [role="dialog"],
 .liquid-glass-enabled .bg-popover {
   filter: url(#liquid-glass-refraction);
-  
-  -webkit-backdrop-filter: 
-    blur(var(--lg-blur, 40px)) 
+
+  -webkit-backdrop-filter:
+    blur(var(--lg-blur, 40px))
     saturate(calc(var(--lg-refraction, 180) * 1%))
-    brightness(1.06);
-  backdrop-filter: 
-    blur(var(--lg-blur, 40px)) 
+    brightness(1.04);
+  backdrop-filter:
+    blur(var(--lg-blur, 40px))
     saturate(calc(var(--lg-refraction, 180) * 1%))
-    brightness(1.06);
-  
-  background: rgba(255, 255, 255, 0.05) !important;
-  
-  box-shadow: 
+    brightness(1.04);
+
+  background:
+    linear-gradient(145deg, var(--lg-surface) 0%, var(--lg-surface-2) 100%) !important;
+
+  box-shadow:
     0 25px 50px -12px var(--lg-shadow-hard),
-    0 0 0 0.5px rgba(255, 255, 255, 0.2),
-    inset 0 1px 0 rgba(255, 255, 255, 0.5),
-    inset 0 -1px 0 rgba(0, 0, 0, 0.06) !important;
+    0 0 0 0.5px var(--lg-ring),
+    inset 0 1px 0 var(--lg-specular),
+    inset 0 -1px 0 var(--lg-edge-bottom) !important;
 }
 
-/* 强制应用壁纸 - 最高优先级 */
+/* 壁纸层 */
 html, body {
-  background-image: var(--custom-wallpaper, none) !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
-}
-
-body {
-  background-image: var(--custom-wallpaper, none) !important;
-  background-size: cover !important;
-  background-position: center !important;
-  background-attachment: fixed !important;
-  background-repeat: no-repeat !important;
+  background-image: var(--custom-wallpaper, none);
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
 }

@@ -7,6 +7,7 @@ import { AuthProvider } from '@/components/auth-provider'
 import { PageProgress } from '@/components/page-progress'
 import { ServiceWorkerRegistration } from '@/components/service-worker-registration'
 import { LiquidGlassProvider } from '@/components/liquid-glass-provider'
+import { ThemeProvider } from '@/components/theme-provider'
 import { Footer } from '@/components/footer'
 
 const inter = Inter({ 
@@ -40,15 +41,21 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="zh-CN">
+    <html lang="zh-CN" suppressHydrationWarning>
       <body className={`${inter.variable} font-sans antialiased`}>
-        <AuthProvider>
-          <LiquidGlassProvider>
-            <ServiceWorkerRegistration />
-            <PageProgress />
-            {children}
-            <Footer />
-            <Analytics />
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="light"
+          enableSystem
+          disableTransitionOnChange
+        >
+          <AuthProvider>
+            <LiquidGlassProvider>
+              <ServiceWorkerRegistration />
+              <PageProgress />
+              {children}
+              <Footer />
+              <Analytics />
             <Script 
               src="https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.6.0/mammoth.browser.min.js"
               strategy="lazyOnload"
@@ -61,8 +68,9 @@ export default function RootLayout({
               src="https://cdnjs.cloudflare.com/ajax/libs/babel-standalone/7.28.4/babel.min.js"
               strategy="lazyOnload"
             />
-          </LiquidGlassProvider>
-        </AuthProvider>
+            </LiquidGlassProvider>
+          </AuthProvider>
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -195,7 +195,9 @@ export function useSettings() {
       
       // 应用毛玻璃效果
       if (settings?.glassEffect !== false) {
-        root.style.setProperty('--glass-bg', `rgba(${settings?.glassColor || '255, 255, 255'}, ${settings?.glassOpacity || 10} / 100)`)
+        const glassColor = settings?.glassColor || '255, 255, 255'
+        const glassOpacity = (settings?.glassOpacity ?? 10) / 100
+        root.style.setProperty('--glass-bg', `rgba(${glassColor}, ${glassOpacity})`)
         root.style.setProperty('--glass-blur', '20px')
       } else {
         root.style.removeProperty('--glass-bg')
