@@ -4,7 +4,7 @@
 
 ## 访问教程
 
-1. 打开浏览器，输入 `https://theguide.dpdns.org` 或 `https://theguide.ruanmgjx.dpdns.org` 即可访问 TheGuide 工具箱。
+1. 打开浏览器，输入 `https://theguide.ruanftrix.cn` 或 `https://toolbox.ruanftrix.cn` 即可访问 TheGuide 工具箱。
 2. 您可以在工具箱中使用各种效率工具和网站导航功能。
 
 ## 🌟 功能特性
